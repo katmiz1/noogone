@@ -1,0 +1,13 @@
+{
+  "name": "noogone-cash-manager",
+  "version": "1.0.0",
+  "description": "月次資金オペレーション管理ツール",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

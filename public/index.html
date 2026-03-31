@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>月次資金管理</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>月次資金管理</h1>
+      <nav class="month-nav">
+        <button id="prevMonth" class="btn btn-nav">◀ 前月</button>
+        <span id="currentMonthLabel" class="month-label"></span>
+        <button id="nextMonth" class="btn btn-nav">翌月 ▶</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- タブ -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="dashboard">ダッシュボード</button>
+      <button class="tab-btn" data-tab="balances">口座残高</button>
+      <button class="tab-btn" data-tab="payments">支払い</button>
+      <button class="tab-btn" data-tab="incomes">入金</button>
+    </div>
+
+    <!-- ダッシュボード -->
+    <div id="tab-dashboard" class="tab-content active">
+      <!-- 月次収支サマリー -->
+      <section class="section">
+        <h2>月次収支サマリー</h2>
+        <div class="summary-cards">
+          <div class="card card-income">
+            <div class="card-label">入金合計（予定）</div>
+            <div class="card-value" id="totalIncome">¥0</div>
+            <div class="card-sub" id="totalIncomePaid"></div>
+          </div>
+          <div class="card card-payment">
+            <div class="card-label">支払合計（予定）</div>
+            <div class="card-value" id="totalPayment">¥0</div>
+            <div class="card-sub" id="totalPaymentPaid"></div>
+          </div>
+          <div class="card card-balance">
+            <div class="card-label">月次収支</div>
+            <div class="card-value" id="monthBalance">¥0</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 不足警告 -->
+      <section class="section" id="warningSection" style="display:none">
+        <h2>⚠ 不足警告</h2>
+        <div id="warnings" class="warnings"></div>
+      </section>
+
+      <!-- 口座別残高 vs 必要額 -->
+      <section class="section">
+        <h2>口座別 残高 / 必要支払額</h2>
+        <div id="accountSummary" class="account-summary"></div>
+      </section>
+
+      <!-- 支払日カレンダー -->
+      <section class="section">
+        <h2>支払日カレンダー</h2>
+        <div id="calendar" class="calendar"></div>
+      </section>
+    </div>
+
+    <!-- 口座残高入力 -->
+    <div id="tab-balances" class="tab-content">
+      <section class="section">
+        <h2>口座残高入力</h2>
+        <div id="balanceForms" class="balance-forms"></div>
+        <button class="btn btn-save" id="saveBalances">保存</button>
+      </section>
+    </div>
+
+    <!-- 支払い一覧 -->
+    <div id="tab-payments" class="tab-content">
+      <section class="section">
+        <h2>支払い一覧</h2>
+        <div class="table-wrap">
+          <table id="paymentsTable" class="data-table">
+            <thead>
+              <tr>
+                <th>済</th>
+                <th>項目名</th>
+                <th>金額</th>
+                <th>引落口座</th>
+                <th>支払日</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="paymentsList"></tbody>
+          </table>
+        </div>
+        <div class="add-form" id="addPaymentForm">
+          <h3>支払い追加</h3>
+          <div class="form-row">
+            <input type="text" id="newPayName" placeholder="項目名" class="input">
+            <input type="number" id="newPayAmount" placeholder="金額" class="input input-num">
+            <select id="newPayAccount" class="input">
+              <option value="楽天銀行">楽天銀行</option>
+              <option value="三井住友">三井住友</option>
+              <option value="みずほ">みずほ</option>
+              <option value="野村信託">野村信託</option>
+              <option value="法人三井住友">法人三井住友</option>
+            </select>
+            <input type="number" id="newPayDay" placeholder="支払日(0=末日)" min="0" max="31" class="input input-day">
+            <button class="btn btn-add" id="addPaymentBtn">追加</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 入金一覧 -->
+    <div id="tab-incomes" class="tab-content">
+      <section class="section">
+        <h2>入金一覧</h2>
+        <div class="table-wrap">
+          <table id="incomesTable" class="data-table">
+            <thead>
+              <tr>
+                <th>済</th>
+                <th>項目名</th>
+                <th>金額</th>
+                <th>区分</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="incomesList"></tbody>
+          </table>
+        </div>
+        <div class="add-form" id="addIncomeForm">
+          <h3>入金追加</h3>
+          <div class="form-row">
+            <input type="text" id="newIncName" placeholder="項目名" class="input">
+            <input type="number" id="newIncAmount" placeholder="金額" class="input input-num">
+            <select id="newIncType" class="input">
+              <option value="定額">定額</option>
+              <option value="スポット">スポット</option>
+            </select>
+            <button class="btn btn-add" id="addIncomeBtn">追加</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 保存通知 -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
